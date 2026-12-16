@@ -54,12 +54,7 @@ Gimmicky application for offloading Source engine map compiling tasks to a remot
   * Download compiled .BSP (permalink)
   * Submitted jobs and successfully retrieved jobs are saved in this browser's
     local storage. Select an entry under **Previous jobs** to load its status
-    and download link again after refreshing or reopening the page. Entries store
-    the job ID and ISO start date from the backend status, displayed as smaller
-    local-time text to the right of the ID in the open dropdown list. The closed
-    dropdown shows only the selected job ID.
-    Existing ID-only entries are preserved; unknown start dates are filled in
-    from job status when available rather than guessed.
+    and download it
 
 ## Cluster setup (Loadbalancer)
 The Loadbalancer webservice (`/src/loadbalancer`) can be configured to point towards several systems (**Nodes**) running the Backend webservice (`/src/backend`). The loadbalancer will query each node and send the compile request to whatever node has the lowest current load.
@@ -78,34 +73,14 @@ lb --> s5@{ shape: procs, label: "Other systems"}
 
 The frontend proxy preserves `X-Served-By` responses and `X-Preferred-Node`
 requests so asset uploads and compilation stay on the selected backend.
-Job-status, cancellation, and BSP requests locate the backend that owns the job.
+Job-status, cancellation, and `/bsp`-endpoint requests locate the backend that owns the job.
 A missing job returns HTTP 404; requests requiring node selection return HTTP 503
 when no backend is available.
 
 ### Shared storage between nodes
 
 Nodes may use the same network share for job storage; no shared-storage switch
-is needed in `nodes.json`. Multiple nodes finding a job is normal. Status and BSP
-requests prefer its owner when reachable, otherwise they use another node that
-can read the files.
-
-New jobs have an `owner` file containing the creating backend's identity. This
-defaults to the machine hostname. If multiple backends run on the same machine,
-or machines have identical hostnames, set a distinct `OVMFC_NODE_ID` environment
-variable for each backend before starting it. Keep that identity stable across
-restarts; it is separate from the display names in `nodes.json`.
-
-Only the owner includes a job in its running-job lists and counts, preventing
-shared run files from being counted once per node. Cancellation requires a
-reachable, verified owner, because status-file process IDs are local to that
-machine. Both the load balancer and backend reject unsafe cancellation with
-HTTP 409. Conflicting ownership claims also return HTTP 409 instead of an
-unhandled exception.
-
-Restart/upgrade **all backends and the load balancer** for this behavior.
-Existing jobs without an `owner` file remain readable and downloadable, but
-cannot be attributed to a node or safely cancelled through the API. They are
-excluded from per-node running counts; new jobs are tracked automatically.
+is needed in `nodes.json`. Status and BSP requests prefer its owner when reachable, otherwise they use another node that can read the files.
 
 ### Configurating multiple Nodes
 Edit `nodes.json` in the repository root to set up the Nodes that should be used. A `weight`-parameter can be used to give certain Nodes higher or lower priority, if they have different specifications.
