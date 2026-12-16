@@ -4,11 +4,10 @@
 ## Installation setup and start
 
 ### 1) Setup game files
-> If you have your games installed in Steams default directory, can skip this step
-
 in `config.json`, define the absolute path to the game directories of the games you want to compile maps for, aswell as the name of the vbsp, vvis and vrad-files to be used.
 `sourceVmfs` is the directory where the compiled maps will be stored.  
 It can also be an absolute path, if you want to store it somewhere else
+#### Default config
 ```json
 [
     {
