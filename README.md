@@ -40,6 +40,12 @@ cd online-vmf-compiler
 .\run_frontend_backend.bat
 ```
 
+## Per-node config overrides
+The active file is selected at startup: an override in `%SystemDrive%\OVMFC`
+(for example, `C:\OVMFC\config.json`) takes precedence over the working-directory
+file. If neither exists, the service checks its `backend` or `loadbalancer`
+subdirectory.
+
 ## About
 Gimmicky application for offloading Source engine map compiling tasks to a remote server.  
 * Parses the .vmf file
@@ -105,12 +111,6 @@ The load balancer watches its active `nodes.json`, and the backend watches its
 active `config.json`. Changes, including replacing the file when saving, are
 checked every second and applied without restarting either service. Backend
 updates also rebuild the VPK asset index before publishing the new configuration.
-
-## Per-node config overrides
-The active file is selected at startup: an override in `%SystemDrive%\OVMFC`
-(for example, `C:\OVMFC\config.json`) takes precedence over the working-directory
-file. If neither exists, the service checks its `backend` or `loadbalancer`
-subdirectory.
 
 ## Future features
 * [x] Load-balancer middleware to spread compiler tasks across multiple computers (cluster setup)?
