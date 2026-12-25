@@ -439,6 +439,33 @@ button.inactive {
     }
 }
 
+#error-check-results {
+    max-height: 24rem;
+    overflow-y: auto;
+    padding-inline: 1em;
+}
+
+.error-check-results-list {
+    padding-inline-start: 1.5em;
+}
+
+.error-check-result {
+    margin-block: 0.75em;
+    padding: 0.5em;
+    border-left: 2px solid var(--warning01);
+}
+
+.error-check-result code {
+    display: block;
+    margin-block: 0.5em;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.error-check-result a {
+    color: var(--text-main);
+}
+
 .error {
     border-color: var(--warning01) !important;
     animation: horizontal-shake 0.2s ease-in-out 3;

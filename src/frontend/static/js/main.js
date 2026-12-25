@@ -1,4 +1,5 @@
-import * as api from "./api.js"
+import { runErrorCheck } from "./errorCheck.js";
+import * as api from "./api.js";
 import { parseVmfFile } from "./vmfParser.js";
 import { handleCompileVmfClick } from "./vmfCompile.js";
 import { addUserCustomFilesInputs } from "./userCustomFilesHelpers.js";
@@ -11,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         btn.addEventListener("mousedown", () => { btn.style = "background-color: var(--button-click);" });
         btn.addEventListener("mouseup", () => { btn.style = "background-color: var(--button-active);" });
     });
-
+    
     addUserCustomFilesInputs();
     setupPreviousJobs();
     await setupCancelCompileButton();
@@ -336,6 +337,8 @@ async function getCompileJobStatus(jobId, fromCompileJobButton = false) {
 
             updateStatuses(statuses);
 
+            runErrorCheck();
+            
             finished = statuses.some(status => status.tag === "finished");
 
             if (fromCompileJobButton && finished) {

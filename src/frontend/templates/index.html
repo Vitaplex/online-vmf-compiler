@@ -45,10 +45,6 @@
                             <input type="checkbox" id="ignore-missing-files">
                             <img height="20" src="/static/media/ignore_custom.png" alt="Ignore missing files">
                         </label>
-                        <label for="ignore-visclusters" title="Only useful if using vvis++! Removes func_visclusters from the .vmf before uploading to server. Does not modify your local version.">
-                            <input type="checkbox" id="ignore-visclusters">
-                            <img height="20" src="/static/media/ignore_viscluster.png" alt="Ignore visclusters">
-                        </label>
                     </div>
                     <button class="inactive" id="download-button"><a style="color:unset; text-decoration: none"
                             href="r">Download</a></button>
@@ -105,11 +101,15 @@
                 </div>
             </section>
             <section id="section-right-bottom">
-                <div class="labeled flex fd-lr max">
+                <div class="labeled flex fd-tb max">
                     <span>Compiler window</span>
-                    <textarea class="pre" id="compiler-output" placeholder="VBSP/VVID/VRAD output goes here"></textarea>
+                    <textarea class="pre" id="compiler-output" placeholder="VBSP/VVID/VRAD log output goes here"></textarea>
                 </div>
             </section>
+            <details id="error-check-details">
+                <summary><strong>Compile Errors</strong></summary>
+                <div id="error-check-results" aria-live="polite"></div>
+            </details>
         </fieldset>
     </main>
 </body>
